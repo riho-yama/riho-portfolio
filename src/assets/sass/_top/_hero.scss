@@ -4,7 +4,7 @@
 .hero {
     padding: spf(88) 0 spf(80);
     @include pc {
-        padding: pcFont(80) 0 pcFont(80);
+        padding: pcf(80) 0 pcf(80);
     }
 }
 

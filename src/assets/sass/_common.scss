@@ -214,3 +214,15 @@ br.pc {
         scroll-behavior: auto !important;
     }
 }
+
+
+.fadein {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+
+    &.in {
+        opacity: 1;
+        transform: none;
+    }
+}

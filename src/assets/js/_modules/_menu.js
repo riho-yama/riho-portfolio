@@ -6,5 +6,5 @@
  * - メニュー内のリンクを押したら閉じる
  */
 export default function () {
-    // ここに書く
+    
 }

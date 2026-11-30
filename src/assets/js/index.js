@@ -4,9 +4,16 @@ import header from './_modules/_header.js';
 import hoverVideo from './_modules/_hoverVideo.js';
 import toc from './_modules/_toc.js';
 import caseVideo from './_modules/_caseVideo.js';
+import fadeIn from './_modules/_fadein.js';
+import active from './_modules/_active.js';
+import hero from './_modules/_hero.js';
 
 menu();
 header();
 hoverVideo();
 toc();
+fadeIn();
 caseVideo();
+active();
+hero();
+

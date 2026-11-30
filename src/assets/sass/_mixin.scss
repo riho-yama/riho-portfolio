@@ -32,3 +32,6 @@
 @function spf($value) {
     @return min(#{math.div($value, 375) * 100}vw, #{$value * 1.4}px);
 }
+@function pcf($value) {
+    @return max(#{math.div($value, 1400) * 100}vw, #{$value * 1.4}px);
+}
