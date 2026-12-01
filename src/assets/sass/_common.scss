@@ -31,6 +31,9 @@ body {
     &.noscroll {
         overflow: hidden;
     }
+    .content{
+        overflow: hidden;
+    }
 }
 
 a {

@@ -22,7 +22,7 @@ export default function () {
     videos.forEach((video) => 
         observer.observe(video));
 
-    if(!video.loop) {
+    if (!video.loop) {
         video.addEventListener('ended', () => {
             observer.unobserve(video);
         }, { once: true });

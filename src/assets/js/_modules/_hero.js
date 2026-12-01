@@ -1,14 +1,16 @@
 export default function () {
     
+    const header = document.querySelector('.header');
     const hero = document.querySelector('.hero');
-    if (!hero) return;
 
     window.addEventListener('load', () => {
         document.fonts.ready.then(() => {
             hero.classList.add('start');
-            document.querySelector('.header').classList.add('start');
+            header.classList.add('start');
         });
     });
+
+    if(!hero) return;
 
     const label = document.querySelector('.hero_label');
     if(!label) return ;

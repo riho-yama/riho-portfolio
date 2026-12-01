@@ -7,6 +7,8 @@ import caseVideo from './_modules/_caseVideo.js';
 import fadeIn from './_modules/_fadein.js';
 import active from './_modules/_active.js';
 import hero from './_modules/_hero.js';
+import navCurrent from './_modules/_navCurrent.js';
+import footerHide from './_modules/_footerHide.js';
 
 menu();
 header();
@@ -16,4 +18,6 @@ fadeIn();
 caseVideo();
 active();
 hero();
+navCurrent();
+footerHide();
 
