@@ -1,9 +1,30 @@
-/**
- * ケーススタディの動画（[data-case-video]）
- * - 画面に入ったら再生、出たら停止（IntersectionObserver）
- * - loop が付いている動画はループ、付いていない動画（メインビジュアル）は1回再生して最後のコマで止める
- * - prefers-reduced-motion: reduce のときは再生せず、ポスター画像のままにする
- */
+
 export default function () {
-    // ここに書く
+    const videos = document.querySelectorAll('[data-case-video]');
+    if (!videos.length) return;
+    
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const video = entry.target;
+
+            if(entry.isIntersecting){
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    },{
+        threshold: 0.3
+    })
+    
+    videos.forEach((video) => 
+        observer.observe(video));
+
+    if(!video.loop) {
+        video.addEventListener('ended', () => {
+            observer.unobserve(video);
+        }, { once: true });
+    }
 }
