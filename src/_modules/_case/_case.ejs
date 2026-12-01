@@ -1,6 +1,6 @@
 <%
     // ケーススタディ共通の型
-    // c: { num, slug, imgPc?, imgSp?, imgAlt?, title, titleHtml, lead, info: [{label, value}], media, mediaSp, points: [{id, toc, title, body(html)}], result(html), next: {slug, title} }
+    // c: { num, slug, url?（公開中のサイト）, imgPc?, imgSp?, imgAlt?, title, titleHtml, lead, info: [{label, value}], media, mediaSp, points: [{id, toc, title, body(html)}], result(html), next: {slug, title} }
 -%>
 <article class="case">
     <div class="case_head">
@@ -17,6 +17,17 @@
                     <dd><%= row.value %></dd>
                 </div>
                 <% }) -%>
+                <% if (c.url) { -%>
+                <div class="case_info-row">
+                    <dt class="en">Site</dt>
+                    <dd>
+                        <a href="<%= c.url %>" class="case_site-link" target="_blank" rel="noopener">
+                            サイトを見る<span aria-hidden="true"> ↗</span>
+                            <span class="visually_hidden">（新しいタブで開く）</span>
+                        </a>
+                    </dd>
+                </div>
+                <% } -%>
             </dl>
         </div>
     </div>

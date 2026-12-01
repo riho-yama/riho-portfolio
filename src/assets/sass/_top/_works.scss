@@ -21,11 +21,22 @@
 
 .works_link {
     display: block;
+    &:hover{
+        .works_media{
+            img{
+                transform: scale(1.07,1.07);
+            }
+        }
+    }
 }
 
 .works_media {
     aspect-ratio: 4 / 3;
-
+    overflow: hidden;
+    img{
+        transform: scale(1,1);
+        transition: all 1s ease;
+    }
     .works_item--main & {
         @include pc {
             aspect-ratio: 16 / 8;
@@ -102,6 +113,14 @@
     }
 }
 
+// 社内サイトなど、リンクを置かない作品の補足
+.works_note {
+    margin-top: 8px;
+    color: c.$gray;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
 // その他の実績
 .others {
     margin-top: spf(72);
@@ -115,20 +134,60 @@
     font-size: spf(14);
     line-height: 1.9;
     margin-bottom: 20px;
-
     @include pc {
         font-size: 15px;
         margin-bottom: 24px;
     }
+    
 }
 
-.others_list {
-    border-bottom: 1px solid c.$line;
+.others_list{
+    &.move{
+        .others_item{
+            &::before,&::after{
+                clip-path: inset(0);
+            }
+        }
+        .others_link{
+            .others_client,.others_ttl,.others_arrow{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
 }
+
 
 .others_item {
-    border-top: 1px solid c.$line;
+    position: relative;
+    &::before{
+        content: "";
+        width: 100%;
+        height: 1px;
+        background: c.$line;
+        position: absolute;
+        top: 0;
+        left: 0;
+        clip-path: inset(0 100% 0 0);
+        transition: all 1s cubic-bezier(0.39, 0.575, 0.565, 1);
+    }
+    &:last-of-type{
+        &::after{
+            content: "";
+            width: 100%;
+            height: 1px;
+            background: c.$line;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            clip-path: inset(0 100% 0 0);
+            transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+    }
+    
 }
+
+
 
 .others_link {
     display: grid;
@@ -136,12 +195,23 @@
     align-items: center;
     column-gap: 12px;
     padding: 18px 0;
-
     @include pc {
         grid-template-columns: 30% minmax(0, 1fr) auto;
         padding: 20px 0;
     }
+    .others_client,.others_ttl,.others_arrow{
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .5s .25s ease,transform 1s .25s ease;
+    }
+    &:hover{
+        .others_arrow {
+            animation: otherArrow 1s ease;
+        }
+    }
 }
+
+
 
 .others_client {
     display: block;
@@ -170,7 +240,7 @@
     grid-column: 2;
     grid-row: 1 / span 2;
     color: c.$accent_dark;
-
+    overflow: hidden;
     @include pc {
         grid-column: 3;
         grid-row: 1;
@@ -218,3 +288,5 @@
         border-radius: 999px;
     }
 }
+
+

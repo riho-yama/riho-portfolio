@@ -135,7 +135,9 @@ br.pc {
 .sec {
     border-top: 1px solid $line;
     padding: spf(72) 0;
-
+    &.works{
+        border-top: none;
+    }
     @include pc {
         padding: 120px 0;
     }
@@ -226,3 +228,9 @@ br.pc {
         transform: none;
     }
 }
+
+@keyframes Arrow {
+    0%{
+        
+    }
+}   

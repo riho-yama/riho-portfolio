@@ -96,6 +96,13 @@
     }
 }
 
+// 公開中のサイトへのリンク（Site の行）
+.case_site-link {
+    color: c.$accent_dark;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 // メインビジュアル
 .case_visual {
     width: spCalc(327);

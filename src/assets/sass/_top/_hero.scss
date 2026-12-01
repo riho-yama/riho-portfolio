@@ -3,8 +3,27 @@
 
 .hero {
     padding: spf(88) 0 spf(80);
+    position: relative;
+    height: 100vh;
     @include pc {
         padding: pcf(80) 0 pcf(80);
+    }
+    .inner{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+
+        @include pc{
+            width: pcf(1200);
+        }
+        
+    }
+    &.start{
+        .hero_label-type span{
+            opacity: 1;
+            transition: opacity 0s calc(var(--i) * var(--speed));
+        }
     }
 }
 
@@ -17,6 +36,12 @@
     @include pc {
         font-size: 13px;
         margin-bottom: 40px;
+    }
+    &-type{
+        --speed: 60ms;
+        span{
+            opacity: 0;
+        }
     }
 }
 

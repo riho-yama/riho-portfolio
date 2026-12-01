@@ -9,8 +9,6 @@
             point: '山が好きな人の目線で、<br class="sp">マップと天気の見せ方を工夫したサイト作り。',
             media: '［動画］マップと天気の表示',
             thumb: 'thumb.jpg',
-            thumbPc: 'thumb-pc.jpg',
-            main: true,
             thumbAlt: 'Goldwin「山遊部」のトップページ'
         },
         {
@@ -34,6 +32,17 @@
             thumb: 'thumb.jpg',
             hoverVideo: 'thumb.mp4',
             thumbAlt: 'studio CLIP × ノラネコぐんだん コラボサイトのトップページ'
+        },
+        {
+            num: '04',
+            slug: 'nowledge',
+            meta: 'rhino inc. ／ 社内の事例共有サイト ／ React・microCMS',
+            title: 'Nowledge',
+            point: '先輩エンジニアのサポートとして、<br class="sp">HTML/CSSで形をつくり、Reactでコンポーネント化。<br class="sp">microCMSからサムネイル/タイトル/URLを取得して表示。',
+            thumb: 'thumb.jpg',
+            thumbAlt: '社内の事例共有サイト「Nowledge」の記事一覧ページ',
+            link: false, // 社内向けのため、詳細ページもリンクも置かない
+            note: '社内向けのため公開していません。面接時に画面共有でご紹介します。'
         }
     ]
 
@@ -53,8 +62,12 @@
 
         <ul class="works_list">
             <% cases.forEach((item) => { -%>
-            <li class="works_item<%= item.main ? ' works_item--main' : '' %>">
+            <li class="works_item<%= item.main ? ' works_item--main' : '' %> fadein">
+                <% if (item.link === false) { -%>
+                <div class="works_link works_link--static">
+                <% } else { -%>
                 <a href="<%= rootURL %>/works/<%= item.slug %>.html" class="works_link">
+                <% } -%>
                     <div class="works_media<%= item.thumb ? '' : ' placeholder' %>"<%- item.hoverVideo ? ' data-hover-video' : '' %>>
                         <span class="works_num en">CASE <%= item.num %></span>
                         <% if (item.thumb) { -%>
@@ -76,16 +89,25 @@
                             <p class="works_meta"><%= item.meta %></p>
                             <h3 class="works_ttl heading"><%= item.title %></h3>
                         </div>
-                        <p class="works_point"><%- item.point %></p>
+                        <div>
+                            <p class="works_point"><%- item.point %></p>
+                            <% if (item.note) { -%>
+                            <p class="works_note"><%= item.note %></p>
+                            <% } -%>
+                        </div>
                     </div>
+                <% if (item.link === false) { -%>
+                </div>
+                <% } else { -%>
                 </a>
+                <% } -%>
             </li>
             <% }) -%>
         </ul>
 
         <div class="others">
-            <p class="others_lead">ほかに、アパレルやコスメを中心に70本以上のLPを担当。うち約10件はディレクターからの指名、SANKOU! 掲載6件。</p>
-            <ul class="others_list">
+            <p class="others_lead fadein">ほかに、アパレルやコスメを中心に70本以上のLPを担当。うち約10件はディレクターからの指名、SANKOU! 掲載6件。</p>
+            <ul class="others_list js-active">
                 <% others.forEach((item) => { -%>
                 <li class="others_item">
                     <% if (item.url) { -%>
@@ -96,7 +118,7 @@
                         <span class="others_client"><%= item.client %></span>
                         <span class="others_ttl"><%= item.title %></span>
                         <% if (item.url) { -%>
-                        <span class="others_arrow" aria-hidden="true">↗</span>
+                        <span class="others_arrow" aria-hidden="true"><span class="others_arrow-inner">↗</span></span>
                         <span class="visually_hidden">（新しいタブで開く）</span>
                         <% } -%>
                     <% if (item.url) { -%>

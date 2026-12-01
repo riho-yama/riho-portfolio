@@ -19,14 +19,30 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 24px;
     }
+    &.move{
+        .site_step{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
 }
 
 .site_step {
     border: 1px solid c.$line;
     padding: 18px 16px;
+    transform: translateX(-50px);
+    opacity: 0;
+    transition: opacity .6s ease,transform 1s ease;
+    font-feature-settings: "palt";
 
+    @for $i from 2 through 4 {
+        &:nth-child(#{$i}) {
+            transition-delay: ($i - 1) * .15s;
+        }
+    }
     @include pc {
         padding: 28px 24px;
+        white-space: nowrap;
     }
 }
 
