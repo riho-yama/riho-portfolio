@@ -74,6 +74,9 @@
 }
 .about_txt{
     transition-delay: .5s;
+    + .about_txt{
+        margin-top: 10px;
+    }
 }
 
 // 趣味
