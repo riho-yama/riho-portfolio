@@ -15,6 +15,14 @@
     }
 }
 
+.content{
+    opacity: 1;
+    transition: .5s ease;
+    &.hidden{
+        opacity: 0;
+    }
+}
+
 // SPのメニューボタン（右上に固定。スクロールしても隠れない）
 .header_menu-btn {
     position: fixed;
@@ -58,26 +66,40 @@
     }
 }
 
+
 .header_nav {
-    // SP：メニューを開いたときだけ出す
-    display: none;
+    visibility: hidden;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1;
     width: 100%;
-    padding-top: 91px; // ボタン（top 40px + 高さ 35px）の下から始める
+    height: 100vh;
     background: c.$bg;
-    border-bottom: 1px solid c.$line;
-
+    opacity: 0;
+    transition: .5s ease;
     &.show {
-        display: block;
+        visibility: visible;
+        opacity: 1;
+        ul{
+            clip-path: inset(0);
+            a {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     }
 
     ul {
         width: spCalc(327);
         margin: 0 auto;
         padding: 0 0 24px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        clip-path: inset(0 100% 0 0);
+        transition: .5s .25s ease;
     }
 
     li + li {
@@ -89,6 +111,9 @@
         align-items: center;
         min-height: 52px;
         font-size: 16px;
+        transform: translateY(10px);
+        opacity: 0;
+        transition: .5s .3s ease;
     }
 
     // PC：右側に縦に並べる
