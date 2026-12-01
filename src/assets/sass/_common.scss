@@ -233,7 +233,29 @@ br.pc {
 }
 
 @keyframes Arrow {
-    0%{
-        
+    0%,5%{
+       transform: translate(0,0); 
+       opacity: 1;
     }
+    45%{
+        transform: translate(20px,-20px);
+        opacity: 1;
+    }
+    50%{
+        transform: translate(20px,-20px);
+        opacity: 0;
+    }
+    55%{
+        transform: translate(-20px,20px);
+        opacity: 0;
+    }
+    60%{
+        transform: translate(-20px,20px);
+        opacity: 1;
+    }
+    100%{
+        transform: translate(0,0); 
+        opacity: 1;
+    }
+
 }   

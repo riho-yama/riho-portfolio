@@ -206,7 +206,9 @@
     }
     &:hover{
         .others_arrow {
-            animation: otherArrow 1s ease;
+            .others_arrow-inner{
+                animation: Arrow 1s ease;
+            }
         }
     }
 }
@@ -241,6 +243,10 @@
     grid-row: 1 / span 2;
     color: c.$accent_dark;
     overflow: hidden;
+    
+    .others_arrow-inner{
+        display: block;
+    }
     @include pc {
         grid-column: 3;
         grid-row: 1;

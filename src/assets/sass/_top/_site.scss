@@ -72,12 +72,25 @@
 .site_link {
     margin-top: spf(28);
     font-size: spf(14);
-
+    overflow: hidden;
     a {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+        border-bottom: solid 1px c.$text;
+        display: inline-flex;
+        .git_arrow{
+            overflow: hidden;
+            &-inner{
+                display: block;
+            }
+        }
+        &:hover{
+            .git_arrow{
+                &-inner{
+                    animation: Arrow 1s ease;
+                }
+            }
+        }
     }
-
+    
     @include pc {
         margin-top: 32px;
         font-size: 15px;
