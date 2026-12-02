@@ -1,8 +1,6 @@
-<%
-    // home: トップページかどうか（ナビのリンク先を切り替える）
-    const base = home ? '' : rootURL + '/'
--%>
+
 <header class="header" data-header>
+    <% if (home) { -%>
     <button type="button" class="header_menu-btn sp" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav" data-menu-button>
         <span></span>
         <span></span>
@@ -10,11 +8,12 @@
 
     <nav class="header_nav en" id="nav" aria-label="メインナビゲーション" data-menu>
         <ul>
-            <li><a href="<%= base %>#top">TOP</a></li>
-            <li><a href="<%= base %>#works">Work</a></li>
-            <li><a href="<%= base %>#how">How</a></li>
-            <li><a href="<%= base %>#about">About</a></li>
-            <li><a href="<%= base %>#site">This site</a></li>
+            <li><a href="#top">TOP</a></li>
+            <li><a href="#works">Work</a></li>
+            <li><a href="#how">How</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#site">This site</a></li>
         </ul>
     </nav>
+    <% } -%>
 </header>
