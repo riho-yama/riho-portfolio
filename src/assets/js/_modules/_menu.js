@@ -9,7 +9,7 @@ export default function () {
 
     const open = () => {
         button.setAttribute('aria-expanded', 'true');
-        button.setAttribute('aria-hidden', 'メニューを閉じる');
+        button.setAttribute('aria-label', 'メニューを閉じる');
         menu.classList.add('show');
         if(content) content.classList.add('hidden');
         document.body.classList.add('noscroll');
@@ -17,7 +17,7 @@ export default function () {
 
     const close = () => {
         button.setAttribute('aria-expanded', 'false');
-        button.setAttribute('aria-hidden', 'メニューを開く');
+        button.setAttribute('aria-label', 'メニューを開く');
         menu.classList.remove('show');
         if(content) content.classList.remove('hidden');
         document.body.classList.remove('noscroll');

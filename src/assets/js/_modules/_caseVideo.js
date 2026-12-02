@@ -19,12 +19,14 @@ export default function () {
         threshold: 0.3
     })
     
-    videos.forEach((video) => 
-        observer.observe(video));
+    videos.forEach((video) => {
+        observer.observe(video);
 
-    if (!video.loop) {
-        video.addEventListener('ended', () => {
-            observer.unobserve(video);
-        }, { once: true });
-    }
+        if (!video.loop) {
+            video.addEventListener('ended', () => {
+                observer.unobserve(video);
+            }, { once: true });
+        }
+    });
+
 }

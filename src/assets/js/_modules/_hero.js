@@ -2,11 +2,13 @@ export default function () {
     
     const header = document.querySelector('.header');
     const hero = document.querySelector('.hero');
+    const caseEl = document.querySelector('.case');
 
     window.addEventListener('load', () => {
         document.fonts.ready.then(() => {
-            hero.classList.add('start');
             header.classList.add('start');
+            if (hero) hero.classList.add('start');
+            if (caseEl) caseEl.classList.add('start');
         });
     });
 

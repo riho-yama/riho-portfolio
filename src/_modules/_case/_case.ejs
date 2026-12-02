@@ -7,8 +7,8 @@
         <div class="inner">
             <a href="<%= rootURL %>/#works" class="case_back">← Works 一覧へ</a>
             
-            <p class="case_num en">CASE <%= c.num %></p>
-            <h1 class="case_ttl heading"><%- c.titleHtml || c.title %></h1>
+            <p class="case_num en"><span>CASE <%= c.num %></span></p>
+            <h1 class="case_ttl heading"><span><%- c.titleHtml || c.title %></span></h1>
             <p class="case_lead"><%= c.lead %></p>
 
             <dl class="case_info">
@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="case_visual">
+    <div class="case_visual fadein">
         <% if (c.videoPc) { -%>
         <div class="case_visual-pc pc"><video src="<%= rootURL %>/assets/img/works/<%= c.slug %>/<%= c.videoPc %>" poster="<%= rootURL %>/assets/img/works/<%= c.slug %>/main-pc-poster.jpg" width="1600" height="800" muted playsinline preload="metadata" aria-label="<%= c.imgAlt %>（PCで開いたときの動き）" data-case-video></video></div>
         <% } else if (c.imgPc) { -%>
@@ -51,7 +51,7 @@
     </div>
 
     <div class="case_body inner">
-        <nav class="case_toc" aria-label="このページの目次" data-toc>
+        <nav class="case_toc fadein" aria-label="このページの目次" data-toc>
             <p class="case_toc-label en">CONTENTS</p>
             <ol>
                 <% c.points.forEach((p) => { -%>
@@ -63,14 +63,14 @@
 
         <div class="case_main">
             <% c.points.forEach((p, i) => { -%>
-            <section class="case_point" id="<%= p.id %>" data-toc-target>
+            <section class="case_point fadein" id="<%= p.id %>" data-toc-target>
                 <p class="case_point-num en" aria-hidden="true"><%= ('0' + (i + 1)).slice(-2) %></p>
                 <h2 class="case_point-ttl heading"><%- p.title %></h2>
                 <%- p.body %>
             </section>
             <% }) -%>
 
-            <section class="case_result" id="result" data-toc-target>
+            <section class="case_result fadein" id="result" data-toc-target>
                 <h2 class="case_result-ttl">結果</h2>
                 <%- c.result %>
             </section>

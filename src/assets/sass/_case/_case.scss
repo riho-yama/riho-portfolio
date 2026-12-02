@@ -1,10 +1,24 @@
 @use '../_mixin' as *;
 @use '../_common' as c;
 
+.case{
+    &.start{
+        .case_num,.case_ttl{
+            span{transform: translateY(0);}
+        }
+        .case_lead,.case_info{
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .case_back{
+            opacity: 1;
+        }
+    }
+}
+
 // 見出しまわり
 .case_head {
     padding: spf(56) 0 spf(40);
-
     @include pc {
         padding: 120px 0 64px;
     }
@@ -15,7 +29,8 @@
     color: c.$gray;
     font-size: 13px;
     margin-bottom: spf(32);
-
+    opacity: 0;
+    transition: 1s .5s ease;
     @include pc {
         font-size: 14px;
         margin-bottom: 48px;
@@ -29,6 +44,12 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     margin-bottom: 16px;
+    overflow: hidden;
+    span{
+        display: block;
+        transform: translateY(20px);
+        transition: .7s .5s ease;
+    }
 
     @include pc {
         font-size: 13px;
@@ -41,6 +62,12 @@
     font-weight: 700;
     line-height: 1.5;
     margin-bottom: spf(24);
+    overflow: hidden;
+    span{
+        display: block;
+        transform: translateY(120px);
+        transition: 1s .7s ease;
+    }
 
     @include pc {
         font-size: clamp(40px, 4vw, 60px);
@@ -53,6 +80,9 @@
     color: c.$text_sub;
     font-size: spf(15);
     line-height: 2;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s .9s ease, transform 0.8s .9s ease;
 
     @include pc {
         max-width: 680px;
@@ -64,7 +94,9 @@
     margin-top: spf(40);
     font-size: spf(14);
     border-bottom: 1px solid c.$line;
-
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s 1s ease, transform 0.8s 1s ease;
     @include pc {
         margin-top: 64px;
         font-size: 15px;
