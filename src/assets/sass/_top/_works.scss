@@ -13,12 +13,6 @@
     }
 }
 
-.works_item--main {
-    @include pc {
-        grid-column: 1 / -1;
-    }
-}
-
 .works_link {
     display: block;
     &:hover{
@@ -36,11 +30,6 @@
     img{
         transform: scale(1,1);
         transition: all 1s ease;
-    }
-    .works_item--main & {
-        @include pc {
-            aspect-ratio: 16 / 8;
-        }
     }
 }
 
@@ -65,13 +54,6 @@
 
     @include pc {
         margin-top: 24px;
-
-        .works_item--main & {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 40px;
-            margin-top: 28px;
-        }
     }
 }
 
@@ -95,11 +77,6 @@
     @include pc {
         font-size: 24px;
         margin-bottom: 12px;
-
-        .works_item--main & {
-            font-size: 30px;
-            margin-bottom: 0;
-        }
     }
 }
 

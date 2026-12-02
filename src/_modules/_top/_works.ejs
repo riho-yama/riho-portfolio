@@ -62,7 +62,7 @@
 
         <ul class="works_list">
             <% cases.forEach((item) => { -%>
-            <li class="works_item<%= item.main ? ' works_item--main' : '' %> fadein">
+            <li class="works_item fadein">
                 <% if (item.link === false) { -%>
                 <div class="works_link works_link--static">
                 <% } else { -%>
@@ -72,9 +72,6 @@
                         <span class="works_num en">CASE <%= item.num %></span>
                         <% if (item.thumb) { -%>
                         <picture>
-                            <% if (item.thumbPc) { -%>
-                            <source media="(min-width: 920px)" srcset="<%= rootURL %>/assets/img/works/<%= item.slug %>/<%= item.thumbPc %>" width="1600" height="800">
-                            <% } -%>
                             <img src="<%= rootURL %>/assets/img/works/<%= item.slug %>/<%= item.thumb %>" alt="<%= item.thumbAlt %>" width="1200" height="900" loading="lazy">
                         </picture>
                         <% if (item.hoverVideo) { -%>
