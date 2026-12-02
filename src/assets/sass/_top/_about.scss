@@ -21,7 +21,7 @@
 }
 
 .about_photo {
-    width: spCalc(240);
+    width: spCalc(300);
     aspect-ratio: 4 / 5;
     margin-bottom: spf(40);
     overflow: hidden;
@@ -89,6 +89,10 @@
     @include pc {
         margin: 40px 0;
         padding: 28px 32px;
+    }
+    .txt{
+        font-feature-settings: "palt";
+        text-align: justify;
     }
 }
 

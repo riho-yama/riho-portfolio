@@ -73,17 +73,6 @@
         }
     }
 
-    &--fill {
-        background: c.$text;
-        color: c.$bg;
-
-        @media (hover: hover) {
-            &:hover {
-                background: transparent;
-                color: c.$text;
-            }
-        }
-    }
 }
 
 .footer_bottom {

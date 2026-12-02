@@ -52,7 +52,7 @@
         { client: 'Adastria ／ LOWRYS FARM', title: 'KIDS 2026 SPRING', url: 'https://www.dot-st.com/lowrysfarm/cp/kids_2026spring' },
         { client: 'BAYFLOW', title: 'Stay Coastal ’26 SUMMER', url: 'https://www.bayflow.jp/staycoastal_26summer/' },
         { client: 'Goldwin ／ THE NORTH FACE', title: 'キッズ＆ベビー The Gift Guide', url: 'https://www.goldwin.co.jp/store/brand/tnf/kids/baby/gift' },
-        { client: 'THREE', title: 'Dreaming Moon ほか LP 5本以上', url: '' },
+        { client: 'THREE', title: 'Dreaming Moon', url: 'https://www.threecosmetics.com/brand/news/dreaming-moon' },
         { client: 'into', title: 'Power of Moringa（Shopify）', url: 'https://into.organic/pages/into-power-of-moringa' }
     ]
 -%>
@@ -110,22 +110,12 @@
             <ul class="others_list js-active">
                 <% others.forEach((item) => { -%>
                 <li class="others_item">
-                    <% if (item.url) { -%>
                     <a href="<%= item.url %>" class="others_link" target="_blank" rel="noopener">
-                    <% } else { -%>
-                    <div class="others_link">
-                    <% } -%>
                         <span class="others_client"><%= item.client %></span>
                         <span class="others_ttl"><%= item.title %></span>
-                        <% if (item.url) { -%>
                         <span class="others_arrow" aria-hidden="true"><span class="others_arrow-inner">↗</span></span>
                         <span class="visually_hidden">（新しいタブで開く）</span>
-                        <% } -%>
-                    <% if (item.url) { -%>
                     </a>
-                    <% } else { -%>
-                    </div>
-                    <% } -%>
                 </li>
                 <% }) -%>
             </ul>

@@ -17,7 +17,9 @@ $en: 'DM Sans', 'Zen Kaku Gothic New', sans-serif;
 
 // 幅
 $inner_w: 1200px;
-
+html{
+    scroll-behavior: smooth;
+}
 body {
     background: $bg;
     color: $text;
@@ -259,3 +261,17 @@ br.pc {
     }
 
 }   
+
+// 動きを減らす設定の人には遷移しない
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+// ふわっとの速さ
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .6s;
+    animation-timing-function: ease;
+}

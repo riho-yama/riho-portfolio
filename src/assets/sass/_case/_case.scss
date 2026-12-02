@@ -22,6 +22,7 @@
     }
 }
 
+
 .case_num {
     color: c.$accent_dark;
     font-size: spf(11);
@@ -163,13 +164,23 @@
 
         ol {
             border-left: 1px solid c.$line;
+            position: relative;
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -1px;
+                width: 2px;
+                height: var(--bar-h, 0px);
+                background: c.$accent;
+                transform: translateY(var(--bar-y, 0px));
+                transition: transform .4s ease, height .4s ease;
+            }
         }
 
         ol li {
             border-top: 0;
-            margin-left: -1px;
             padding-left: 16px;
-            border-left: 2px solid transparent;
         }
 
         a {
@@ -179,8 +190,6 @@
 
         // STEP 2：読んでいる見出しに付ける
         li.active {
-            border-left-color: c.$accent;
-
             a {
                 color: c.$text;
                 font-weight: 700;
