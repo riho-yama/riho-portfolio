@@ -1,0 +1,71 @@
+@use '../common' as c;
+
+$m_back: #afa28f;
+$m_side: #cbc0b5;
+$m_main: #E0CCB0;
+$front: #e8d9c3;
+$route: #B39876;
+
+html.is-op {
+    overflow: hidden;
+}
+
+.op{
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: c.$bg;   
+    
+    &.is-revealing{
+        -webkit-mask: radial-gradient(circle at var(--hx) var(--hy), transparent var(--hole), #000 calc(var(--hole) + 1px));
+                mask: radial-gradient(circle at var(--hx) var(--hy), transparent var(--hole), #000 calc(var(--hole) + 1px));
+    }
+
+}
+
+
+.op_svg{
+    visibility: hidden;
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    transform: translate(-50%,-50%);
+    width: min(52vw, 105vh);
+    aspect-ratio: 1440 / 640;
+    overflow: visible;
+    display: block;
+
+    @media (max-width: 767px) {
+        width: 88vw;
+    }
+}
+
+.op_back { fill: $m_back; }
+.op_side { fill: $m_side; }
+.op_side-front { fill: $front; }
+.op_main-fill { fill: $m_main; }
+.op_route { 
+    fill: none;
+    stroke: $m_main;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+ }
+
+ .op_ground {
+    stroke: $route;
+    stroke-width: 2;
+    stroke-linecap: round;
+ }
+
+.op_ball circle {fill : c.$accent; }
+
+.op_aura > * { visibility: hidden; }
+.op_ring-core { fill: c.$accent; }
+.op_ring-mid { fill: rgba(c.$accent, 0.4); }
+.op_ring-outer { fill: rgba(c.$accent, 0.2); }
+.op_wave {
+    fill: none;
+    stroke: rgba(c.$accent, 0.45);
+    stroke-width: 2;
+}

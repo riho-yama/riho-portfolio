@@ -4,7 +4,7 @@ export default function () {
     const hero = document.querySelector('.hero');
     const caseEl = document.querySelector('.case');
 
-    window.addEventListener('load', () => {
+    document.addEventListener('op:end', () => {
         document.fonts.ready.then(() => {
             header.classList.add('start');
             if (hero) hero.classList.add('start');

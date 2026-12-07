@@ -13,16 +13,25 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%,-50%);
-
         @include pc{
             width: pcf(1200);
         }
-        
     }
     &.start{
         .hero_label-type span{
             opacity: 1;
-            transition: opacity 0s calc(var(--i) * var(--speed));
+            transition: opacity 0s calc(1s + var(--i) * var(--speed));
+        }
+        .hero_ttl{
+            .line{
+                .line-in{
+                    transform: translateY(0);
+                }
+            }
+        }
+        .hero_lead,.hero_name{
+            opacity: 1;
+            transform: translateY(0);
         }
     }
 }
@@ -50,10 +59,44 @@
     font-weight: 700;
     line-height: 1.45;
     letter-spacing: 0.04em;
-
+    .heading_txt{
+        display: block;
+        &-2{
+            .line-in{
+                display: flex;
+            }
+        }
+    }
+    .line{
+        clip-path: inset(-1.5em -1em 0 -1em);
+        .line-in{
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(120%);
+            display: block;
+        }
+        .line-in-1{
+            transition-delay: .1s;
+        }
+        .line-in-2{
+            transition-delay: .125s;
+        }
+        .line-in-3{
+            transition-delay: .2s;
+            transition-timing-function: cubic-bezier(.43,1.83,1,1);
+        }
+        .line-in-4{
+            transition-delay: .15s;
+        }
+    }
     @include pc {
         font-size: clamp(56px, 5.5vw, 80px);
         line-height: 1.35;
+        .heading_txt{
+            display: inline-flex;
+        }
+        .line-in-2{
+            transition-delay: .1s;
+        }
     }
 }
 
@@ -66,6 +109,9 @@
     color: c.$text_sub;
     font-size: spf(15);
     line-height: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .5s .5s ease;
 
     @include pc {
         max-width: 560px;
@@ -78,7 +124,9 @@
     margin-top: spf(28);
     font-size: spf(15);
     font-weight: 500;
-
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .5s .5s ease;
     .en {
         margin-left: 12px;
         color: c.$gray;
