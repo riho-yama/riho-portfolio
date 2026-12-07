@@ -62,12 +62,11 @@
     .heading_txt{
         display: block;
         &-2{
-            .line-in{
-                display: flex;
-            }
+            display: flex!important;
         }
     }
     .line{
+        display: block;
         clip-path: inset(-1.5em -1em 0 -1em);
         .line-in{
             transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
